@@ -662,12 +662,12 @@ window.webBillPreview=preview;
 function openRegistration(hash=''){
  const login=document.querySelector('section.login444');if(!login)return;
  const panel=login.querySelector('#unifiedRegisterPanel');if(!panel)return;
- panel.open=true;const f=panel.querySelector('iframe');if(hash||!f.getAttribute('src'))f.src='./registration.html'+hash;
+ panel.open=true;const f=panel.querySelector('iframe');if(hash||!f.getAttribute('src'))f.src='./registration.html?v=bed2484'+hash;
 }
 const original=render;render=function(){original();const login=document.querySelector('section.login444');if(!login||login.querySelector('#unifiedRegisterPanel'))return;
  const panel=document.createElement('details');panel.id='unifiedRegisterPanel';panel.style.cssText='border:1px solid #ccd5df;border-radius:12px;padding:12px;min-width:0';
  const summary=document.createElement('summary');summary.textContent=t('تسجيل مشترك جديد','New subscriber registration');summary.style.cssText='cursor:pointer;font-weight:600;text-align:center';
- const f=document.createElement('iframe');f.title=t('تسجيل مشترك جديد','Subscriber registration');f.style.cssText='display:block;width:100%;height:75vh;border:0;margin-top:12px';f.referrerPolicy='no-referrer';panel.append(summary,f);panel.addEventListener('toggle',()=>{if(panel.open&&!f.getAttribute('src'))f.src='./registration.html'});login.append(panel);
+ const f=document.createElement('iframe');f.title=t('تسجيل مشترك جديد','Subscriber registration');f.style.cssText='display:block;width:100%;height:75vh;border:0;margin-top:12px';f.referrerPolicy='no-referrer';panel.append(summary,f);panel.addEventListener('toggle',()=>{if(panel.open&&!f.getAttribute('src'))f.src='./registration.html?v=bed2484'});login.append(panel);
 };render();
 const hash=location.hash;const params=new URLSearchParams(hash.slice(1));if(params.get('type')==='recovery'){location.replace('./recovery.html'+hash);}else if(params.has('access_token')){openRegistration(hash);}
 })();
